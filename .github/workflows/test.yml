@@ -89,7 +89,7 @@ jobs:
           service-token: ${{ secrets.TEST_ALPACON_API_TOKEN }}
           source: './test-dir/'
           target-server: ${{ secrets.TEST_ALPACON_SERVER_NAME }}
-          target-path: '/tmp/test-upload-dir/'
+          target-path: '/tmp/test-upload-dir-${{ github.run_id }}-${{ github.run_attempt }}/'
           recursive: true
 
   # The CI token is bound to the "deploy" OS account, so username is exercised with
