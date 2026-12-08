@@ -65,35 +65,32 @@ jobs:
             exit 1
           fi
 
-  # Temporarily disabled: recursive upload fails when the agent runs the transfer as a
-  # demoted (non-root) user because the parent directory is not created first. Re-enable
-  # once the agent fix is deployed to the test server.
-  # test-recursive-upload:
-  #   runs-on: ubuntu-latest
-  #   timeout-minutes: 10
-  #   steps:
-  #     - name: Checkout repository
-  #       uses: actions/checkout@v6
-  #
-  #     - name: Setup Alpacon CLI
-  #       uses: alpacax/alpacon-setup-action@v1
-  #
-  #     - name: Create test directory
-  #       run: |
-  #         set -e
-  #         mkdir -p test-dir/sub-dir
-  #         echo "File 1" > test-dir/file1.txt
-  #         echo "File 2" > test-dir/sub-dir/file2.txt
-  #
-  #     - name: Test Recursive Directory Upload
-  #       uses: ./
-  #       with:
-  #         workspace-url: ${{ secrets.TEST_ALPACON_WORKSPACE_URL }}
-  #         service-token: ${{ secrets.TEST_ALPACON_API_TOKEN }}
-  #         source: './test-dir/'
-  #         target-server: ${{ secrets.TEST_ALPACON_SERVER_NAME }}
-  #         target-path: '/tmp/test-upload-dir/'
-  #         recursive: true
+  test-recursive-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Alpacon CLI
+        uses: alpacax/alpacon-setup-action@v1
+
+      - name: Create test directory
+        run: |
+          set -e
+          mkdir -p test-dir/sub-dir
+          echo "File 1" > test-dir/file1.txt
+          echo "File 2" > test-dir/sub-dir/file2.txt
+
+      - name: Test Recursive Directory Upload
+        uses: ./
+        with:
+          workspace-url: ${{ secrets.TEST_ALPACON_WORKSPACE_URL }}
+          service-token: ${{ secrets.TEST_ALPACON_API_TOKEN }}
+          source: './test-dir/'
+          target-server: ${{ secrets.TEST_ALPACON_SERVER_NAME }}
+          target-path: '/tmp/test-upload-dir/${{ github.run_id }}-${{ github.run_attempt }}/'
+          recursive: true
 
   # The CI token is bound to the "deploy" OS account, so username is exercised with
   # that account rather than root
